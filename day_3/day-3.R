@@ -41,3 +41,40 @@ for (rows in 1:nrow(forest)) {
 }
 
 print(total_squares)
+
+#----------TASK 2--------
+
+total_rotations <- 0
+for(square in 2:nrow(forest)){ #nrow(forest)
+  for(pos in 1:(square-1)){
+    #initialise a square matrix of shape squareXsquare
+    tree_pattern <- matrix(0L, nrow = square, ncol = square)
+    #initialise a vector with the smae length as the squares edge then assign a 1 at a single position
+    pattern_edge = integer(square)
+    pattern_edge[pos] = 1L
+    #assign the top and right of the matrix that pattern OR-wise
+    tree_pattern[1,] <- (tree_pattern[1,] | pattern_edge)
+    tree_pattern[,square] <- (tree_pattern[,square] | pattern_edge)
+    #reverse the pattern then assign the left and bottom of the matrix the reversed pattern OR-wise
+    reversed_edge = rev(pattern_edge)
+    tree_pattern[square,] <- (tree_pattern[square,] | reversed_edge)
+    tree_pattern[,1] <- (tree_pattern[,1] | reversed_edge)
+    #print(tree_pattern)
+
+    #check for tree pattern in the forest.
+    for (rows in 1:(nrow(forest) - square + 1)) { #nrow(forest) - square + 1
+      for (cols in 1:(ncol(forest) - square + 1)) { #ncol(forest) - square + 1
+        copse <- forest[rows:(rows+nrow(tree_pattern)-1),cols:(cols+ncol(tree_pattern)-1)]
+        if(identical(tree_pattern,(tree_pattern * copse))){
+          total_rotations <- total_rotations+1
+        }
+      }
+    }
+  }
+}
+
+print(total_rotations)
+
+# There is almost certainly a less processor intensive way of doing this
+# but I am hungry and need to make dinner
+
