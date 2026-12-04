@@ -58,10 +58,18 @@ seq_gen_and_test <- function(barcode){
 
 #go through each barcode and sum up all the sequence lengths
 
-barcodes <- barcodes %>% 
-  rowwise() %>% 
-  mutate(seq_length = seq_gen_and_test(barcode))
+#barcodes <- barcodes %>% 
+  #rowwise() %>% 
+  #mutate(seq_length = seq_gen_and_test(barcode))
   
 sum_of_seq_l <- sum(barcodes$seq_length)
 sum_of_seq_l
+
+#----------- TASK 2 -----------
+mega_code <- paste(barcodes$barcode, collapse = "")
+sub_codes <- stringr::str_extract_all(mega_code, "(?<=\\?)[^?]+(?=\\?)")[[1]] %>% 
+  unique() %>% 
+  order(nchar(sub_codes), sub_codes)
+
+
 
